@@ -1,0 +1,8 @@
+{
+  "chat.tools.terminal.autoApprove": {
+    "/^typst compile /Users/takumi/Documents/4e_denshikairo/2_RLC/report/report\\.typ /tmp/report\\.pdf$/": {
+      "approve": true,
+      "matchCommandLine": true
+    }
+  }
+}
