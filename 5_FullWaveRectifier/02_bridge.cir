@@ -1,0 +1,14 @@
+* Exercise 5-2: full-wave bridge
+VPRI in 0 SINE(0 141 50)
+L1 in 0 1H Rser=0.1
+L2 sec 0 40mH Rser=0.1
+K1 L1 L2 1
+D1 sec p Dideal
+D2 0 p Dideal
+D3 n sec Dideal
+D4 n 0 Dideal
+RLOAD p n 40
+.model Dideal D(Is=1n N=1)
+.tran 0 100m 0 10u
+.save V(in) V(sec) V(p,n) I(L2) I(D1) I(D2) I(D3) I(D4) I(RLOAD)
+.end

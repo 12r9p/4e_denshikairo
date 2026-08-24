@@ -1,0 +1,30 @@
+#set page(paper: "a4", margin: 25mm, numbering: "1")
+#set text(lang: "ja", region: "JP")
+#set heading(numbering: none)
+#let title = "6. BJTの静特性とエミッタ接地増幅回路"
+#let author = "佐藤 匠"
+#align(center, text(size: 14pt, weight: "bold", [#title]))
+#v(2em)
+#align(right, [作成者：#author\ 提出日：#datetime.today().display("[year]年[month]月[day]日")])
+#v(2em)
+
+== 課題I：静特性
+
+2SC1815GRのモデルを用いて、入力特性 $V_"BE"-I_B$、電流増幅率 $h_"FE"=I_C/I_B$、出力特性 $V_"CE"-I_C$ を求めた。図は `01_input.png`、`02_hfe.png`、`03_output.png` に差し替える。
+
+#box(width: 100%, inset: 1em, stroke: gray, [ここに3枚のSPICE波形を配置])
+
+入力特性はベース-エミッタ接合のダイオード特性に近く、$V_"BE"$の増加に対して$I_B$が急増する。$h_"FE"$は動作点とコレクタ電流に依存し、モデルの公称値はおよそ283である。出力特性では、$V_"CE"$が十分大きい領域で$I_C$がほぼ一定となる。
+
+== 課題II：エミッタ接地増幅回路
+
+直流バイアス $V_"DC"=0.65$ V、入力 $V_"AC"=10$ mV、$f=1$ kHz とした。コレクタ抵抗を $R_C=4$ kΩ、電源を $V_"CC"=20$ Vとし、入力振幅を5, 10, 15, 20 mVに変化させる。各結果から $A_v=V_"out"/V_"in"$、出力直流値、クリップの有無を表にまとめる。
+
+#table(columns: 5, [入力[mV]], [出力振幅[V]], [増幅率], [直流値[V]], [波形])
+#box(width: 100%, inset: 1em, stroke: gray, [ここに入力・出力波形と入出力特性を配置])
+
+エミッタ接地回路では、$I_C$の増加により$R_C$の電圧降下が増えるため、コレクタ出力は入力と逆位相になる。小信号近似では、$A_v$は$h_"FE"$、$h_"ie"$、$R_C$から見積もり、SPICE値と比較する。
+
+== 直流動作点の調整
+
+出力の直流値が $V_"CC"/2$ 程度になるように$V_"CC"$またはコレクタ側抵抗を調整し、出力振幅が最大になる条件を確認する。計算値とSPICE値の差は、非線形性、モデルの内部抵抗、信号振幅による動作点移動で説明する。

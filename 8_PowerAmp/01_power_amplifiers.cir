@@ -1,0 +1,16 @@
+* Exercise 8: starter netlist for a transformer-coupled class-A stage
+VCC vcc 0 20
+VIN b 0 SINE(0.65 0.01 1k)
+RBIAS b 0 100k
+Q1 c b 0 2N2222
+L1 vcc c 10mH Rser=1
+L2 out 0 100uH Rser=0.1
+K1 L1 L2 1
+RLOAD out 0 8
+.model 2N2222 NPN(Is=14f Bf=200 Vaf=100)
+.tran 0 5m 0 1u
+.save V(b) V(c) V(out) I(Q1) I(RLOAD)
+.end
+
+* Build the complementary class-B stage in LTspice with 2N2222 and 2N2907.
+* Suggested input: SINE(0 17 1k), then save V(in), V(out), I(Q3), I(Q4).

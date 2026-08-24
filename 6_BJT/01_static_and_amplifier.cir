@@ -1,0 +1,9 @@
+* Exercise 6: 2SC1815GR static characteristics and common-emitter amplifier
+.model 2SC1815GR NPN(Is=10f Bf=283 Ikf=3 Nk=1.5 Br=2 Vaf=100 Rc=1.3 Re=50m RB=13 Cjc=5p Vjc=0.2 Mjc=0.2 Cje=12p Vje=0.75 Mje=0.33 Tr=5n Tf=500p Vceo=50 Icrating=150m mfg=TOSHIBA)
+VCE c 0 10
+VBE b 0 0
+RBIAS b bq 1k
+Q1 c bq 0 2SC1815GR
+.dc VBE 0.4 0.8 1m
+.save V(bq) I(VBE) I(VCE) V(c)
+.end
