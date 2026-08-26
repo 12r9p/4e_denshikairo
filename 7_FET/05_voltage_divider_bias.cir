@@ -1,0 +1,12 @@
+* Exercise 7: MOSFET voltage-divider bias amplifier
+VCC vcc 0 20
+VIN in 0 SINE(0 0.1 1k)
+R1 vcc g 1Meg
+R2 g 0 470k
+RD vcc d 1k
+RS s 0 100
+M1 d g s s R6020PNJ
+.tran 0 5m 0 1u
+.save V(in) V(g) V(d) V(s) I(RD) I(RS)
+.model R6020PNJ NMOS(VTO=4.5 KP=8 RD=0.03 RS=0.03 LAMBDA=0.01)
+.end

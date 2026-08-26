@@ -4,6 +4,7 @@ VDS d 0 0
 J1 d g 0 2N5457
 .dc VGS -2 1 0.01
 .save I(VDS) V(d) V(g)
+.model 2N5457 NJF(Beta=2m Vto=-1 Lambda=2m Rd=10 Rs=10 Cgd=2p Cgs=4p)
 .end
 
 * For MOSFET sweeps, make separate LTspice schematics using:

@@ -1,11 +1,11 @@
 {
     "schema_version": 1,
-    "commit": "01b5ee11c9cc812557cc0b3cce9b054fb3259512",
-    "indexed_at": "2026-08-24T11:25:00Z",
+    "commit": "32156328831b75deabc68b4647a65306c28813de",
+    "indexed_at": "2026-08-26T16:52:40Z",
     "project": "Users-takumi-Documents-4e_denshikairo",
-    "nodes": 21,
-    "edges": 15,
-    "original_size": 1179648,
-    "compressed_size": 3590,
-    "compression_level": 9
+    "nodes": 59,
+    "edges": 49,
+    "original_size": 1769472,
+    "compressed_size": 42584,
+    "compression_level": 3
 }

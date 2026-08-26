@@ -1,6 +1,14 @@
+#import "@preview/js:0.1.3": *
 #set page(paper: "a4", margin: 25mm, numbering: "1")
 #set text(lang: "ja", region: "JP")
 #set heading(numbering: none)
+#let seriffont_cjk = "Harano Aji Mincho"
+#let sansfont_cjk = "Harano Aji Gothic"
+#show: js.with(
+  lang: "ja",
+  seriffont-cjk: seriffont_cjk,
+  sansfont-cjk: sansfont_cjk
+)
 #let title = "8. 電力増幅回路"
 #let author = "佐藤 匠"
 #align(center, text(size: 14pt, weight: "bold", [#title]))
@@ -12,8 +20,11 @@
 
 A級ではトランジスタを1周期全体で導通させるため、波形のゼロクロス付近が滑らかである一方、無信号時にも電流が流れ、効率が低い。B級プッシュプルではNPNが正半周期、PNPが負半周期を担当するため効率が高いが、ベース-エミッタ電圧降下によりゼロクロス付近にクロスオーバひずみが生じる。
 
+#figure(image("sourcefig/class_a_reference.png", width: 100%), caption: [変成器出力A級電力増幅回路])
+
 #table(columns: 4, [方式], [導通角], [特徴], [波形])
-#box(width: 100%, inset: 1em, stroke: gray, [ここにA級/B級の回路図とSPICE波形を配置])
+#figure(image("sourcefig/ltspice_class_a.png", width: 100%), caption: [A級増幅回路のLTspice波形ビューア表示])
+#figure(image("sourcefig/ltspice_class_b.png", width: 100%), caption: [B級プッシュプル回路のLTspice波形ビューア表示])
 
 == 課題2：D級
 

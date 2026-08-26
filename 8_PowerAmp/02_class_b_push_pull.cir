@@ -1,0 +1,12 @@
+* Exercise 8: complementary class-B push-pull emitter follower
+VCC vcc 0 20
+VEE vee 0 -20
+VIN in 0 SINE(0 17 1k)
+Q3 vcc in out 2N2222
+Q4 vee in out 2N2907
+RLOAD out 0 8
+.model 2N2222 NPN(Is=14f Bf=200 Vaf=100)
+.model 2N2907 PNP(Is=14f Bf=200 Vaf=100)
+.tran 0 5m 0 1u
+.save V(in) V(out) I(Q3) I(Q4) I(RLOAD)
+.end

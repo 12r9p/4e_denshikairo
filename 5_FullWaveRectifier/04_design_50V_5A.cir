@@ -8,11 +8,13 @@ D1 sec rectp Dideal
 D2 0 rectp Dideal
 D3 rectn sec Dideal
 D4 rectn 0 Dideal
-C1 rectp filt 22m IC=0
-L3 filt out 1m Rser=0.02
-C2 out rectn 22m IC=0
+C1 rectp rectn 22m Rser=0.02 IC=0
+L3 rectp out 10u Rser=0.02
+C2 out rectn 22m Rser=0.02 IC=0
 RLOAD out rectn 10
+RLEAK rectn 0 1G
+RLEAKP rectp 0 1G
 .model Dideal D(Is=1n N=1)
-.tran 0 200m 100m 10u
-.save V(in) V(sec) V(out,rectn) I(L2) I(L3) I(RLOAD)
+.tran 0 1 0.5 100u startup
+.save V(in) V(sec) V(rectp) V(rectn) V(out) V(out,rectn) I(L2) I(L3) I(RLOAD)
 .end

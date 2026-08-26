@@ -1,0 +1,9 @@
+* Exercise 7: RSJ250P10 P-channel MOSFET IV characteristic
+VS s 0 0
+VG g s 0
+M1 d g s s RSJ250P10
+Rlim d 0 1
+.dc VS 0 100 0.1 VG 0 -20 -0.5
+.save I(VS) V(s) V(g) V(d)
+.model RSJ250P10 PMOS(VTO=-3 KP=12 RD=0.05 RS=0.05 LAMBDA=0.01)
+.end

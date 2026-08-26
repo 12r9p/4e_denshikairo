@@ -1,0 +1,12 @@
+* Exercise 6: common-emitter transient response
+.model 2SC1815GR NPN(Is=10f Bf=283 Ikf=3 Nk=1.5 Br=2 Vaf=100 Rc=1.3 Re=50m RB=13 Cjc=5p Vjc=0.2 Mjc=0.2 Cje=12p Vje=0.75 Mje=0.33 Tr=5n Tf=500p Vceo=50 Icrating=150m mfg=TOSHIBA)
+VCC vcc 0 20
+VIN in 0 SINE(0.65 {AMP} 1k)
+RB in b 1
+RC vcc c 4k
+Q1 c b 0 2SC1815GR
+.tran 0 5m 0 1u
+.step param AMP list 5m 10m 15m 20m
+.save V(in) V(c) I(RC) I(RB)
+.param AMP=10m
+.end

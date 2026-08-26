@@ -1,0 +1,9 @@
+* Exercise 7: RSJ400N10 on-state resistance
+VDS d 0 0
+VGS g 0 10
+M1 d g 0 0 RSJ400N10
+.dc VDS 0 10 0.01
+.meas dc RDS_ON param V(d)/(-I(VDS)) FROM=5 TO=10
+.save V(d) I(VDS) V(g)
+.model RSJ400N10 NMOS(VTO=3.5 KP=20 RD=0.02 RS=0.02 LAMBDA=0.01)
+.end

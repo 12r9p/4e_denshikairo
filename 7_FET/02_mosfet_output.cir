@@ -1,0 +1,9 @@
+* Exercise 7: R6020PNJ MOSFET Id-Vds output characteristics
+VDS d 0 0
+VGS g 0 0
+Rlim d d0 1
+M1 d0 g 0 0 R6020PNJ
+.dc VDS 0 100 0.1 VGS 0 20 0.5
+.save I(VDS) V(d0) V(g)
+.model R6020PNJ NMOS(VTO=4.5 KP=8 RD=0.03 RS=0.03 LAMBDA=0.01)
+.end
