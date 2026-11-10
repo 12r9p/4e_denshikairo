@@ -1,0 +1,4 @@
+interface:
+  display_name: "LTspice Coursework"
+  short_description: "Build and report LTspice coursework circuits"
+  default_prompt: "Use $ltspice-coursework to complete the circuit assignment with LTspice schematics, simulations, and a Typst report."
