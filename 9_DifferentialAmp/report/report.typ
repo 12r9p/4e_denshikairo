@@ -1,45 +1,60 @@
 #import "@preview/js:0.1.3": *
-#set page(paper: "a4", margin: 22mm, numbering: "1")
+#set page(paper: "a4", margin: 20mm, numbering: "1")
 #set text(lang: "ja", region: "JP")
 #set heading(numbering: none)
 #show: js.with(lang: "ja", seriffont-cjk: "Harano Aji Mincho", sansfont-cjk: "Harano Aji Gothic")
 #let title = "9. 差動増幅回路"
+#let graph(path, caption) = figure(
+  image(path, width: 100%),
+  caption: caption,
+)
+
 #align(center, text(size: 15pt, weight: "bold", [#title]))
 #v(1em)
 #align(right, [作成者：佐藤 匠\ 作成日：#datetime.today().display("[year]年[month]月[day]日")])
 
 == 目的と回路構成
 
-差動対が入力電圧差を出力差へ変換し、同相成分を抑える動作を、LTspiceのトランジェント、DC sweep、AC解析で調べた。配布資料の図4に合わせ、2N2222を用い、各コレクタに10 kΩ、共通エミッタに9.1 kΩを接続して、電源を±15 Vとした。入力は10 mV振幅、1 kHzの正弦波である。
+差動対が入力電圧差を出力差へ変換し、同相成分を抑える動作を、LTspiceのDC sweep、過渡解析、AC解析で確認した。配布資料の図4に合わせ、Q1～Q4に2N2222を用い、コレクタ抵抗はそれぞれ10 kΩ、共通エミッタ抵抗は9.1 kΩ、電源は±15 Vとした。過渡解析の正弦波入力は振幅10 mV、周波数1 kHzである。
 
-#figure(image("sourcefig/ltspice_differential_pair_schematic.png", width: 100%), caption: [LTspiceで作成した差動増幅回路図。トランジェント、DC sweep、AC解析の基準回路として使用。])
+#figure(image("sourcefig/ltspice_differential_pair_schematic.png", width: 94%), caption: [LTspiceで作成した差動対の回路図。各解析ファイルは入力条件を分けて保存し、同相入力ではVIN2から両ベースへ実配線している。])
 
-LTspiceのネイティブ回路図 `differential_pair.asc` から過渡解析を行った。DC sweep、AC解析、差動入力、同相入力は、回路ごとに分けた `differential_dc.asc`、`differential_ac.asc`、`differential_tran.asc`、`common_mode_tran.asc` で実行した。すべて同じ素子モデルと基本回路構成を用いている。
+解析回路を `differential_dc.asc`、`differential_ac.asc`、`differential_tran.asc`、`common_mode_tran.asc`、`common_mode_ac.asc` に分けた。いずれも素子モデルと基本的な差動対の構成は同じであり、別名ネットだけに頼らず、信号のつながりは回路図上の配線で示した。
 
-== DC sweepの結果
+== 課題1：DC sweep
 
-入力V1を−0.6 Vから+0.6 Vまで1 mV刻みで掃引すると、V1が小さい領域では両トランジスタがほぼ均等に電流を分け、入力差が増すにつれて電流が片側へ移る。片側のベース電圧が十分高くなると、そのトランジスタがテール電流の大半を受け持ち、反対側は遮断に近づく。したがって、コレクタ電圧は互いに逆向きに変化する。
+入力V1を−0.6 Vから+0.6 Vまで1 mV刻みで掃引した。V1が0 V付近では左右対称となり、テール電流をQ1とQ2がほぼ半分ずつ受け持つ。入力差が大きくなると電流が片側へ移り、対応するコレクタ電圧は低下、反対側の電圧は上昇する。
 
-#figure(image("sourcefig/ltspice_differential_dc.png", width: 100%), caption: [LTspice DC sweep画面の印刷出力。横軸はV1、縦軸は両コレクタ出力電圧。])
+#graph("sourcefig/ltspice_differential_dc.png", [LTspice DC sweep。コレクタ電圧VOUT1/VOUT2とコレクタ電流Ic(Q1)/Ic(Q2)を同時に表示。])
 
-V1=0 V付近の対称バイアスでは、各コレクタ電流はおよそ0.79 mA、各コレクタ電圧は約7.1 Vとなった。テール電流の概算は $(15-0.7)/9.1=1.57$ mA (抵抗値の単位はkΩ) であり、LTspiceの動作点と整合する。
+V1=0 Vではコレクタ電流は各約0.79 mA、コレクタ電圧は各約7.1 Vとなった。テール電流の概算値は $(15-0.7)/9.1=1.57$ mA (抵抗値をkΩで表記) であり、シミュレーションの動作点と整合している。左右のコレクタ電流が入れ替わる様子と、出力電圧が反対向きに変わる様子が確認できた。
 
-== 差動入力と同相入力
+=== 課題1：AC解析
 
-差動入力ではV1だけに正弦波を与えてV2を0 Vに固定した。Vout1は反転方向、Vout2は同相方向に動き、その差Vout1−Vout2が大きくなる。過渡波形から、差分出力の振幅は約2.8 V、差動入力の振幅は10 mVであり、小信号利得の見積りは約280 V/V（48.9 dB）である。非線形領域に近づくため、理想小信号式だけから得る値とは数%ずれる。
+`.ac dec 51 1k 20MEG` で周波数応答を調べた。VIN1にAC 1 Vを加え、VIN2を0 Vとした。VOUT1とVOUT2の利得はほぼ同じで、位相は反対となる。低中域では各出力の利得が約43 dBを保ち、高域では低下し始めた。
 
-#figure(image("sourcefig/ltspice_differential_tran.png", width: 100%), caption: [LTspiceの波形ウィンドウから印刷出力した過渡解析グラフ。差動入力では二つのコレクタ出力が反対方向に変化する。])
+#graph("sourcefig/ltspice_differential_ac.png", [LTspice AC解析。VOUT1、VOUT2の利得と位相に加え、出力差VOUT1−VOUT2を表示。])
 
-同相入力ではQ3とQ4のベースに同じ信号を与えた。二つのコレクタ出力はほぼ一致し、Vout3−Vout4は計算精度の範囲でほぼ0 Vとなった。理想的な整合素子では同相信号が差分で打ち消される。
+== 課題2：過渡解析
 
-#figure(image("sourcefig/ltspice_common_mode_tran.png", width: 100%), caption: [LTspiceの同相過渡波形。入力を等しくすると二つのコレクタ出力が重なる。])
+差動入力ではVIN1に10 mV、1 kHzの正弦波を加え、VIN2を0 Vに固定した。VOUT1とVOUT2は逆相で変化し、出力差VOUT1−VOUT2は約2.8 Vの振幅となった。入力差の振幅を10 mVとすると、過渡波形から見積もった差動利得は約280 V/V、約48.9 dBである。出力差は入力より大きく、差動増幅の動作を示している。
 
-== AC解析
+#graph("sourcefig/ltspice_differential_tran_complete.png", [LTspice差動入力の過渡解析。VIN1、各コレクタ出力、差分出力VOUT1−VOUT2。])
 
-LTspiceの `.ac dec 51 1k 20MEG` で周波数応答を調べた。差動入力の出力差は広い周波数範囲で同相入力の出力差より大きい。差動利得を $A_d=|V_"out1"-V_"out2"|/|V_"in1"-V_"in2"|$、同相利得を $A_c=|V_"out3"-V_"out4"|/|V_"in3"|$ とし、同相信号除去比を CMRRは20 log10(Ad/Ac) dB と定義する。今回の左右対称モデルでは同相差分が極めて小さく、数値誤差によりCMRRが非常に大きく見える。実素子の不整合や配線差を含む実回路では有限値になる。
+同相入力ではVIN2をQ3とQ4の両ベースへ配線し、同じ10 mV、1 kHzの信号を加えた。二つのコレクタ出力はほぼ重なり、VOUT3−VOUT4は0 V近傍にとどまる。整合した理想モデルでは、同じ向きの入力成分が出力差で打ち消される。
 
-#figure(image("sourcefig/ltspice_differential_ac.png", width: 100%), caption: [LTspice AC解析での二つのコレクタ出力の差。高域では差動利得が低下する。])
+#graph("sourcefig/ltspice_common_mode_tran_complete.png", [LTspice同相入力の過渡解析。VIN2、VOUT3/VOUT4とその出力差を表示。小さな残差はプロット上ではほぼ0 Vとなる。])
+
+== 課題3：AC差動利得と同相利得
+
+差動入力回路では出力差を $V_"out1"-V_"out2"$、同相入力回路では $V_"out3"-V_"out4"$ としてLTspice上で計算した。差動入力の中低域では出力差利得が約49 dBで、高域になると低下する。
+
+#graph("sourcefig/ltspice_differential_ac.png", [差動入力回路のLTspice AC結果。赤線が出力差VOUT1−VOUT2の利得で、青線と緑線が各出力の利得・位相。])
+
+同相入力回路の理想モデルでは左右対称性により出力差はほぼ0 Vである。LTspiceのACプロットでは差分が数値計算の下限付近に見えるため、この値から実回路の同相利得やCMRRを有限値として評価することはできない。CMRRは $20 log_{10}(|A_d|/|A_c|)$ で定義されるが、今回の完全対称モデルでは同相利得が数値誤差に埋もれる。素子ばらつきなどを含む実回路では有限の値となる。
+
+#graph("sourcefig/ltspice_common_mode_ac.png", [LTspice同相入力のAC解析。出力差VOUT3−VOUT4は数値誤差の範囲にあり、物理的な同相利得を示す曲線ではない。])
 
 == 結論
 
-差動対は二つの入力の差を増幅し、同じ向きに加わる同相信号を出力差で抑える。DC sweepの相補的な電流移動、過渡解析での逆相コレクタ出力、AC解析での差動・同相応答の差が、差動増幅回路の基本動作と一致した。
+DC sweepでは差動対のテール電流が左右へ移り、二つのコレクタ電圧が逆向きに変化した。過渡解析では差動入力から大きな出力差が得られ、同相入力では出力差がほぼ0 Vとなった。AC解析でも差動出力差は広い周波数帯域で確認でき、高域で減衰した。以上から、差動対は入力差を増幅し、同相信号を出力差として抑えることを確認した。
