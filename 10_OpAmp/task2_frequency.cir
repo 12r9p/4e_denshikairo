@@ -1,0 +1,17 @@
+Task 10: AC response of integrator and differentiator
+.include /Users/takumi/Library/Application Support/LTspice/lib/sub/ADI1.lib
+VCC vcc 0 15
+VEE vee 0 -15
+VIN1 in1 0 AC 1
+RIN1 in1 nint 10k
+CINT nint outint 1n
+RLEAK nint outint 100k
+XINT 0 nint vcc vee outint AD795
+VIN2 in2 0 AC 1
+CDIFF in2 ndiff 1n
+RINPUT ndiff nminus 10k
+RFD outdiff nminus 100k
+XDIFF 0 nminus vcc vee outdiff AD795
+.ac dec 51 10 10MEG
+.save V(in1) V(outint) V(in2) V(outdiff)
+.end

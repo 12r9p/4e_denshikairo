@@ -1,0 +1,16 @@
+Task 10: relaxation oscillator triangle carrier and PWM comparator
+.include /Users/takumi/Library/Application Support/LTspice/lib/sub/ADI1.lib
+VCC vcc 0 15
+VEE vee 0 -15
+RTH1 square thresh 100k
+RTH2 thresh 0 100k
+XU1 triangle thresh vcc vee square AD795
+RINT square nint 100k
+CINT nint triangle 10n
+XU2 0 nint vcc vee triangle AD795
+VIN sine 0 SINE(0 3 100)
+XU3 sine triangle vcc vee pwm AD795
+.ic V(triangle)=1m V(square)=12
+.tran 0 12m 0 1u uic
+.save V(triangle) V(square) V(sine) V(pwm)
+.end

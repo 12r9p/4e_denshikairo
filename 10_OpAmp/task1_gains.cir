@@ -1,0 +1,14 @@
+Task 10: non-inverting amplifier and unity buffer
+.include /Users/takumi/Library/Application Support/LTspice/lib/sub/ADI1.lib
+VCC vcc 0 15
+VEE vee 0 -15
+VIN1 vin1 0 SINE(0 0.1 10k)
+RBIAS vin1 bp1 10
+R1 nminus1 0 10k
+R2 out1 nminus1 100k
+XU1 bp1 nminus1 vcc vee out1 AD795
+VIN2 vin2 0 SINE(0 0.5 10k)
+XU2 vin2 out2 vcc vee out2 AD795
+.tran 0 1m 0 100n
+.save V(vin1) V(out1) V(vin2) V(out2) V(nminus1)
+.end
