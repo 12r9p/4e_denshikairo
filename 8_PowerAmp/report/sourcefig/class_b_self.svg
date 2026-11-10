@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
+<rect width="1200" height="520" fill="white"/><style>text{font-family:Arial,sans-serif;fill:#111} .w{stroke:#164a9c;stroke-width:4;fill:none} .c{stroke:#164a9c;stroke-width:3;fill:white} .t{font-size:25px}.s{font-size:20px}</style>
+<text x="40" y="45" class="t">B級相補型プッシュプル電力増幅回路（自作回路図）</text>
+<line x1="80" y1="260" x2="210" y2="260" class="w"/><text x="80" y="235" class="s">入力</text>
+<circle cx="230" cy="260" r="24" class="c"/><text x="218" y="268" class="s">~</text><line x1="254" y1="260" x2="350" y2="260" class="w"/>
+<polygon points="350,170 350,250 430,210" class="c"/><text x="365" y="195" class="s">NPN</text><line x1="430" y1="210" x2="520" y2="210" class="w"/>
+<polygon points="350,350 350,270 430,310" class="c"/><text x="365" y="325" class="s">PNP</text><line x1="430" y1="310" x2="520" y2="310" class="w"/>
+<line x1="520" y1="210" x2="520" y2="260" class="w"/><line x1="520" y1="310" x2="520" y2="260" class="w"/>
+<line x1="520" y1="260" x2="690" y2="260" class="w"/><text x="540" y="240" class="s">出力</text>
+<rect x="690" y="220" width="110" height="80" class="c"/><text x="720" y="268" class="s">負荷</text><line x1="800" y1="260" x2="950" y2="260" class="w"/><line x1="950" y1="260" x2="950" y2="390" class="w"/><line x1="950" y1="390" x2="230" y2="390" class="w"/><line x1="230" y1="390" x2="230" y2="284" class="w"/>
+<line x1="350" y1="140" x2="350" y2="95" class="w"/><text x="300" y="85" class="s">+VCC</text><line x1="350" y1="380" x2="350" y2="425" class="w"/><text x="300" y="455" class="s">−VCC</text>
+<text x="80" y="500" class="s">正半周期：NPN、負半周期：PNPが導通。ゼロクロス付近にクロスオーバひずみが現れる。</text>
+</svg>

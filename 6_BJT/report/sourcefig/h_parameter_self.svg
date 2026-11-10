@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500">
+<rect width="1200" height="500" fill="white"/><style>text{font-family:Arial,sans-serif;fill:#111}.w{stroke:#164a9c;stroke-width:4;fill:none}.c{stroke:#164a9c;stroke-width:3;fill:white}.t{font-size:25px}.s{font-size:20px}</style>
+<text x="40" y="45" class="t">エミッタ接地増幅回路のhパラメータ小信号等価回路（自作回路図）</text>
+<line x1="100" y1="220" x2="260" y2="220" class="w"/><text x="100" y="195" class="s">v_i</text><rect x="260" y="175" width="180" height="90" class="c"/><text x="300" y="215" class="s">h_ie</text><line x1="440" y1="220" x2="560" y2="220" class="w"/><text x="455" y="195" class="s">i_b</text>
+<line x1="560" y1="220" x2="560" y2="120" class="w"/><line x1="560" y1="220" x2="560" y2="340" class="w"/><line x1="560" y1="120" x2="700" y2="120" class="w"/><line x1="560" y1="340" x2="700" y2="340" class="w"/><polygon points="700,120 700,340 770,230" class="c"/><text x="705" y="215" class="s">h_fe i_b</text><line x1="770" y1="230" x2="920" y2="230" class="w"/><text x="800" y="205" class="s">v_o</text>
+<rect x="920" y="175" width="130" height="90" class="c"/><text x="950" y="215" class="s">R_C</text><line x1="1050" y1="220" x2="1050" y2="340" class="w"/><line x1="1050" y1="340" x2="560" y2="340" class="w"/><text x="80" y="440" class="s">A_v ≈ −h_fe R_C / h_ie　（出力は入力と逆位相）</text>
+</svg>

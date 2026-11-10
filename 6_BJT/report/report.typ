@@ -20,7 +20,7 @@
 
 2SC1815GRのモデルを用いて、入力特性 $V_"BE"-I_B$、電流増幅率 $h_"FE"=I_C/I_B$、出力特性 $V_"CE"-I_C$ を求めた。代表として入力特性のLTspice解析結果を図に示す。
 
-#figure(image("sourcefig/input_reference.png", width: 100%), caption: [BJT入力特性回路])
+#figure(image("sourcefig/ltspice_bjt_input_circuit.png", width: 100%), caption: [LTspiceで構成した2SC1815GRの入力特性測定回路])
 
 #figure(image("sourcefig/ltspice_input_characteristic.png", width: 100%), caption: [2SC1815GRのLTspice波形ビューア表示])
 

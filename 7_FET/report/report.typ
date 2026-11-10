@@ -20,7 +20,7 @@
 
 $d(I_D)/d(V_"GS")$ は、ゲート電圧を微小に変化させたときのドレイン電流の変化率であり、トランスコンダクタンス $g_m$ を表す。値が大きいほど、同じ入力電圧変化で大きなドレイン電流変化が得られる。
 
-#figure(image("sourcefig/mos_reference.png", width: 100%), caption: [MOSFET静特性回路とドレイン電流特性])
+#figure(image("sourcefig/ltspice_mos_circuit.png", width: 65%), caption: [LTspiceで構成したMOSFETの静特性測定回路])
 
 #figure(image("sourcefig/ltspice_jfet.png", width: 100%), caption: [JFETのLTspice波形ビューア表示])
 
