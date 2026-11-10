@@ -12,7 +12,7 @@
 
 CMOSインバータを基本単位として、教材課題のNOR回路とXOR回路を設計し、LTspiceで入力組合せと出力を確認した。教育用の簡易Level-1モデルを使用し、NMOSは $V_T=0.7$ V、$K_P=120 μ A/V^2$、PMOSは $V_T=-0.7$ V、$K_P=50 μ A/V^2$ とした。電源は5 Vである。これはプロセス固有のデバイスモデルではない。
 
-#figure(image("sourcefig/circuits.svg", width: 100%), caption: [NORのCMOS pull-up/pull-down構成と、NANDゲートによるXORの構成。])
+#figure(image("sourcefig/circuits.svg", width: 100%), caption: [LTspice回路図を再現したNORおよびXORの接続図。NORのネイティブ回路図は `nor.asc`、NOR/XORの一括解析入力は `nor_xor.cir`。])
 
 == 課題1：CMOS NOR
 
