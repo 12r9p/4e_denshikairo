@@ -12,7 +12,10 @@
 
 CMOSインバータを基本単位として、教材課題のNOR回路とXOR回路を設計し、LTspiceで入力組合せと出力を確認した。教育用の簡易Level-1モデルを使用し、NMOSは $V_T=0.7$ V、$K_P=120 μ A/V^2$、PMOSは $V_T=-0.7$ V、$K_P=50 μ A/V^2$ とした。電源は5 Vである。これはプロセス固有のデバイスモデルではない。
 
-#figure(image("sourcefig/circuits.svg", width: 100%), caption: [LTspice回路図を再現したNORおよびXORの接続図。NORのネイティブ回路図は `nor.asc`、NOR/XORの一括解析入力は `nor_xor.cir`。])
+== 回路図
+
+#figure(image("sourcefig/ltspice_nor_schematic.png", width: 70%), caption: [LTspiceで作成したCMOS NOR回路図。直列PMOSと並列NMOSを個別のMOSFETで構成。])
+#figure(image("sourcefig/ltspice_xor_schematic.png", width: 70%), caption: [LTspiceで作成したCMOS XOR回路図。NAND2サブ回路4段を接続し、各段の内部は4個のMOSFETで構成。])
 
 == 課題1：CMOS NOR
 
@@ -26,9 +29,10 @@ XORは4個のCMOS NAND2を接続して構成した。$N_1=¬(A B)$、$N_2=¬(A N
 
 == LTspice結果
 
-LTspiceで0〜40 µsの過渡解析を行い、入力AとBの周期をそれぞれ40 µsと20 µsに設定した。これにより00、01、11、10の各組合せを順番に確認できる。NORは00のときだけHigh、XORは入力が異なる01と10のときだけHighとなり、真理値表と一致した。出力の遷移時間と微小なオーバーシュートは、MOSモデルと負荷容量を理想化した設定に依存する。
+LTspiceでNOR回路とXOR回路を個別のASCファイルに作成し、それぞれ0〜40 µsの過渡解析を行った。入力AとBの周期をそれぞれ40 µsと20 µsに設定し、00、01、11、10の各組合せを順番に確認した。NORは00のときだけHigh、XORは入力が異なる01と10のときだけHighとなり、真理値表と一致した。出力の遷移時間はMOSモデルと負荷条件に依存する。
 
-#figure(image("sourcefig/truth.svg", width: 100%), caption: [LTspice過渡解析。V(yn)はNOR出力、V(y)はXOR出力。])
+#figure(image("sourcefig/ltspice_nor.png", width: 70%), caption: [LTspiceのNOR過渡解析。赤のV(Y)はA=B=0の区間でのみHighとなる。])
+#figure(image("sourcefig/ltspice_xor.png", width: 70%), caption: [LTspiceのXOR過渡解析。赤のV(Y)は入力AとBが異なる区間でHighとなる。])
 
 == 結論
 
