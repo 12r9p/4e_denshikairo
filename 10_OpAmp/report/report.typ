@@ -12,7 +12,7 @@
 
 非反転増幅器の閉ループ電圧利得は $A_v=1+R_2/R_1$ である。配布資料の値 $R_1=10$ kΩ、$R_2=100$ kΩ を代入すると $A_v=11$ となる。入力0.1 Vpeakに対し、LTspiceの出力は約1.097 Vpeakで、測定利得は10.97 V/Vとなり理論値とよく一致した。電圧フォロワは出力を反転入力へ戻すため $A_v≈1$ であり、0.5 Vpeak入力に対して約0.5 Vpeakを出力した。
 
-#figure(image("sourcefig/circuits.svg", width: 100%), caption: [LTspice入力条件に合わせたオペアンプ回路の接続図。解析にはAD795のモデルを使用。])
+#figure(image("sourcefig/circuits.svg", width: 100%), caption: [LTspice回路図を再現した接続図。非反転増幅器のネイティブ回路図 `task1_noninverting.asc` でAD795を解析。])
 #figure(image("sourcefig/gains.svg", width: 100%), caption: [LTspiceトランジェント出力。非反転増幅器は約11倍、フォロワは約1倍。])
 
 == 課題2：積分回路と微分回路
