@@ -12,9 +12,9 @@
 
 差動対が入力電圧差を出力差へ変換し、同相成分を抑える動作を、LTspiceのトランジェント、DC sweep、AC解析で調べた。配布資料の図4に合わせ、2N2222を用い、各コレクタに10 kΩ、共通エミッタに9.1 kΩを接続して、電源を±15 Vとした。入力は10 mV振幅、1 kHzの正弦波である。
 
-#figure(image("sourcefig/differential_pair.svg", width: 100%), caption: [差動対の接続図。SPICE回路入力は同じフォルダーの解析用cirファイルに示した。])
+#figure(image("sourcefig/differential_pair.svg", width: 100%), caption: [LTspice回路図を再現した接続図（編集可能なネイティブ回路図: `differential_pair.asc`）。])
 
-解析に使ったLTspice入力は `differential_tran.cir`、`differential_dc.cir`、`differential_ac.cir` である。過渡解析とDC掃引では同一のNPN簡易モデルを使った。
+LTspiceのネイティブ回路図 `differential_pair.asc` から過渡解析を行い、DC sweepとAC解析は同じ回路定数・素子モデルを使ったLTspice解析入力 `differential_dc.cir`、`differential_ac.cir` で実行した。過渡解析の配線図と解析データは同一の回路構成である。
 
 == DC sweepの結果
 
