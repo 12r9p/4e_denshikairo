@@ -1,0 +1,21 @@
+* Task 9: AC differential and common-mode rejection
+.model 2N2222 NPN(Is=14f Bf=200 Vaf=100 Cjc=8p Cje=25p)
+VCC vcc 0 15
+VEE vee 0 -15
+V1 in1 0 AC 0.5
+V2 in2 0 AC -0.5
+V3 in3 0 AC 1
+V4 in4 0 AC 1
+RC1 vcc out1 10k
+RC2 vcc out2 10k
+RC3 vcc out3 10k
+RC4 vcc out4 10k
+Q1 out1 in1 tail1 2N2222
+Q2 out2 in2 tail1 2N2222
+Q3 out3 in3 tail2 2N2222
+Q4 out4 in4 tail2 2N2222
+RE1 tail1 vee 9.1k
+RE2 tail2 vee 9.1k
+.ac dec 51 1k 20MEG
+.save V(in1) V(in2) V(out1) V(out2) V(in3) V(in4) V(out3) V(out4)
+.end

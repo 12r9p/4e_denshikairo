@@ -1,0 +1,22 @@
+* Task 9: differential and common-mode pair, 2N2222 matched devices
+.model 2N2222 NPN(Is=14f Bf=200 Vaf=100 Cjc=8p Cje=25p)
+VCC vcc 0 15
+VEE vee 0 -15
+VIN1 in1 0 SINE(0 10m 1k)
+VIN2 in2 0 0
+VINC cm 0 SINE(0 10m 1k)
+RC1 vcc out1 10k
+RC2 vcc out2 10k
+RC3 vcc out3 10k
+RC4 vcc out4 10k
+Q1 out1 in1 tail1 2N2222
+Q2 out2 in2 tail1 2N2222
+Q3 out3 cm tail2 2N2222
+Q4 out4 cm tail2 2N2222
+RE1 tail1 vee 9.1k
+RE2 tail2 vee 9.1k
+BVD vd 0 V=V(out1)-V(out2)
+BVC vc 0 V=V(out3)-V(out4)
+.tran 0 5m 0 2u
+.save V(in1) V(in2) V(out1) V(out2) V(vd) V(cm) V(out3) V(out4) V(vc)
+.end

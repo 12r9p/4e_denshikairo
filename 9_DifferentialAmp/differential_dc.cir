@@ -1,0 +1,14 @@
+* Task 9: DC transfer of the differential pair
+.model 2N2222 NPN(Is=14f Bf=200 Vaf=100 Cjc=8p Cje=25p)
+VCC vcc 0 15
+VEE vee 0 -15
+V1 in1 0 0
+V2 in2 0 0
+RC1 vcc out1 10k
+RC2 vcc out2 10k
+Q1 out1 in1 tail 2N2222
+Q2 out2 in2 tail 2N2222
+RE tail vee 9.1k
+.dc V1 -0.6 0.6 1m
+.save V(in1) V(out1) V(out2) I(RC1) I(RC2)
+.end
