@@ -20,7 +20,7 @@ LTspiceのネイティブ回路図 `differential_pair.asc` から過渡解析を
 
 入力V1を−0.6 Vから+0.6 Vまで1 mV刻みで掃引すると、V1が小さい領域では両トランジスタがほぼ均等に電流を分け、入力差が増すにつれて電流が片側へ移る。片側のベース電圧が十分高くなると、そのトランジスタがテール電流の大半を受け持ち、反対側は遮断に近づく。したがって、コレクタ電圧は互いに逆向きに変化する。
 
-#figure(image("sourcefig/differential_dc.svg", width: 100%), caption: [LTspice DC sweep。横軸はV1、縦軸は両コレクタ出力電圧。])
+#figure(image("sourcefig/ltspice_differential_dc.png", width: 100%), caption: [LTspice DC sweep画面の印刷出力。横軸はV1、縦軸は両コレクタ出力電圧。])
 
 V1=0 V付近の対称バイアスでは、各コレクタ電流はおよそ0.79 mA、各コレクタ電圧は約7.1 Vとなった。テール電流の概算は $(15-0.7)/9.1=1.57$ mA (抵抗値の単位はkΩ) であり、LTspiceの動作点と整合する。
 
@@ -32,13 +32,13 @@ V1=0 V付近の対称バイアスでは、各コレクタ電流はおよそ0.79 
 
 同相入力ではQ3とQ4のベースに同じ信号を与えた。二つのコレクタ出力はほぼ一致し、Vout3−Vout4は計算精度の範囲でほぼ0 Vとなった。理想的な整合素子では同相信号が差分で打ち消される。
 
-#figure(image("sourcefig/common_mode_tran.svg", width: 100%), caption: [LTspice過渡解析。同相入力時はコレクタ出力が一致し、その差はほぼ0 V。])
+#figure(image("sourcefig/ltspice_common_mode_tran.png", width: 100%), caption: [LTspiceの同相過渡波形。入力を等しくすると二つのコレクタ出力が重なる。])
 
 == AC解析
 
 LTspiceの `.ac dec 51 1k 20MEG` で周波数応答を調べた。差動入力の出力差は広い周波数範囲で同相入力の出力差より大きい。差動利得を $A_d=|V_"out1"-V_"out2"|/|V_"in1"-V_"in2"|$、同相利得を $A_c=|V_"out3"-V_"out4"|/|V_"in3"|$ とし、同相信号除去比を CMRRは20 log10(Ad/Ac) dB と定義する。今回の左右対称モデルでは同相差分が極めて小さく、数値誤差によりCMRRが非常に大きく見える。実素子の不整合や配線差を含む実回路では有限値になる。
 
-#figure(image("sourcefig/differential_ac.svg", width: 100%), caption: [LTspice AC解析の出力差の大きさ。回路と同じLTspice rawデータを図示した。])
+#figure(image("sourcefig/ltspice_differential_ac.png", width: 100%), caption: [LTspice AC解析での二つのコレクタ出力の差。高域では差動利得が低下する。])
 
 == 結論
 
