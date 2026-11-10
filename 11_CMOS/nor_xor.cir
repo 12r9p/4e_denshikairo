@@ -1,0 +1,25 @@
+CMOS NOR and XOR demonstration
+VDD vdd 0 5
+VA A 0 PULSE(0 5 20u 1n 1n 20u 40u)
+VB B 0 PULSE(0 5 0 1n 1n 10u 20u)
+* NOR: series PMOS pull-up, parallel NMOS pull-down
+MPN1 yn A nmid vdd PM L=1u W=2u
+MPN2 nmid B vdd vdd PM L=1u W=2u
+MNN1 yn A 0 0 NM L=1u W=1u
+MNN2 yn B 0 0 NM L=1u W=1u
+* XOR from four CMOS NAND2 gates
+X1 A B N1 vdd 0 NAND2
+X2 A N1 N2 vdd 0 NAND2
+X3 B N1 N3 vdd 0 NAND2
+X4 N2 N3 Y vdd 0 NAND2
+.model NM NMOS(VTO=0.7 KP=120u LAMBDA=0.02)
+.model PM PMOS(VTO=-0.7 KP=50u LAMBDA=0.02)
+.subckt NAND2 A B Y VDD VSS
+MP1 Y A VDD VDD PM L=1u W=2u
+MP2 Y B VDD VDD PM L=1u W=2u
+MN1 Y A NINT VSS NM L=1u W=1u
+MN2 NINT B VSS VSS NM L=1u W=1u
+.ends NAND2
+.tran 0 40u 0 10n
+.save V(A) V(B) V(yn) V(Y) V(N1) V(N2) V(N3)
+.end
