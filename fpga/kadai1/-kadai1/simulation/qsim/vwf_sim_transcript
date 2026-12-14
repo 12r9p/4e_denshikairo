@@ -1,0 +1,190 @@
+Determining the location of the ModelSim executable...
+
+Using: c:/altera_lite/25.1std/questa_fse/win64/
+
+To specify a ModelSim executable directory, select: Tools -> Options -> EDA Tool Options
+Note: if both Questa Intel FPGA Edition and ModelSim executables are available, Questa Intel FPGA Edition will be used.
+
+**** Generating the ModelSim Testbench ****
+
+quartus_eda --gen_testbench --tool=modelsim_oem --format=verilog --write_settings_files=off denshikairo_kadai -c denshikairo_kadai --vector_source="C:/Users/takumi/Documents/Quatus/kadai/Waveform.vwf" --testbench_file="C:/Users/takumi/Documents/Quatus/kadai/simulation/qsim/Waveform.vwf.vt"
+
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _msize
+
+Info: *******************************************************************
+Info: Running Quartus Prime EDA Netlist Writer
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Copyright (C) 2025  Altera Corporation. All rights reserved.
+    Info: Your use of Altera Corporation's design tools, logic functions 
+    Info: and other software and tools, and any partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Altera Program License 
+    Info: Subscription Agreement, the Altera Quartus Prime License Agreement,
+    Info: the Altera IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Altera and sold by Altera or its authorized distributors.  Please
+    Info: refer to the Altera Software License Subscription Agreements 
+    Info: on the Quartus Prime software download page.
+    Info: Processing started: Fri Dec 11 10:22:14 2026
+Info: Command: quartus_eda --gen_testbench --tool=modelsim_oem --format=verilog --write_settings_files=off denshikairo_kadai -c denshikairo_kadai --vector_source=C:/Users/takumi/Documents/Quatus/kadai/Waveform.vwf --testbench_file=C:/Users/takumi/Documents/Quatus/kadai/simulation/qsim/Waveform.vwf.vt
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+
+Completed successfully. 
+
+Completed successfully. 
+
+**** Generating the functional simulation netlist ****
+
+quartus_eda --write_settings_files=off --simulation --functional=on --flatten_buses=off --tool=modelsim_oem --format=verilog --output_directory="C:/Users/takumi/Documents/Quatus/kadai/simulation/qsim/" denshikairo_kadai -c denshikairo_kadai
+
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _msize
+
+Info: *******************************************************************
+Info: Running Quartus Prime EDA Netlist Writer
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Copyright (C) 2025  Altera Corporation. All rights reserved.
+    Info: Your use of Altera Corporation's design tools, logic functions 
+    Info: and other software and tools, and any partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Altera Program License 
+    Info: Subscription Agreement, the Altera Quartus Prime License Agreement,
+    Info: the Altera IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Altera and sold by Altera or its authorized distributors.  Please
+    Info: refer to the Altera Software License Subscription Agreements 
+    Info: on the Quartus Prime software download page.
+    Info: Processing started: Fri Dec 11 10:22:20 2026
+Info: Command: quartus_eda --write_settings_files=off --simulation=on --functional=on --flatten_buses=off --tool=modelsim_oem --format=verilog --output_directory=C:/Users/takumi/Documents/Quatus/kadai/simulation/qsim/ denshikairo_kadai -c denshikairo_kadai
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (204019): Generated file denshikairo_kadai.vo in folder "C:/Users/takumi/Documents/Quatus/kadai/simulation/qsim//" for EDA simulation tool
+Info: Quartus Prime EDA Netlist Writer was successful. 0 errors, 1 warning
+    Info: Peak virtual memory: 4676 megabytes
+    Info: Processing ended: Fri Dec 11 10:22:25 2026
+    Info: Elapsed time: 00:00:05
+    Info: Total CPU time (on all processors): 00:00:05
+
+Completed successfully. 
+
+**** Generating the ModelSim .do script ****
+
+C:/Users/takumi/Documents/Quatus/kadai/simulation/qsim/denshikairo_kadai.do generated.
+
+Completed successfully. 
+
+**** Running the ModelSim simulation ****
+
+c:/altera_lite/25.1std/questa_fse/win64//vsim -c -do denshikairo_kadai.do
+
+Reading pref.tcl
+
+
+# 2025.2
+
+
+# do denshikairo_kadai.do
+
+# ** Warning: (vlib-34) Library already exists at "work".
+# Errors: 0, Warnings: 1
+
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+
+# Start time: 10:22:36 on Dec 11,2026
+# vlog -work work denshikairo_kadai.vo 
+# ** Note: (vlog-220) 'c:/altera_lite/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
+
+# -- Compiling module denshikairo_kadai
+
+# -- Compiling module hard_block
+
+# 
+# Top level modules:
+# 	denshikairo_kadai
+
+# End time: 10:22:37 on Dec 11,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+
+# Start time: 10:22:38 on Dec 11,2026
+# vlog -work work Waveform.vwf.vt 
+# ** Note: (vlog-220) 'c:/altera_lite/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
+
+# -- Compiling module denshikairo_kadai_vlg_vec_tst
+
+# 
+# Top level modules:
+
+# 	denshikairo_kadai_vlg_vec_tst
+
+# End time: 10:22:38 on Dec 11,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+
+# ** Note: (vsim-220) 'c:/altera_lite/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# vsim -voptargs=""+acc"" -c -t 1ps -L fiftyfivenm_ver -L altera_ver -L altera_mf_ver -L 220model_ver -L sgate_ver -L altera_lnsim_ver work.denshikairo_kadai_vlg_vec_tst 
+# Start time: 10:22:40 on Dec 11,2026
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Warning: (vopt-10908) Some optimizations are turned off because the +acc switch is in effect.
+# ** Note: (vopt-220) 'c:/altera_lite/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# ** Warning: denshikairo_kadai.vo(250): (vopt-2685) [TFMPC] - Too few port connections for '\~QUARTUS_CREATED_ADC1~ '.  Expected 8, found 7.
+# ** Warning: denshikairo_kadai.vo(250): (vopt-2718) [TFMPC] - Missing connection for port 'clk_dft'.
+# ** Warning: denshikairo_kadai.vo(273): (vopt-2685) [TFMPC] - Too few port connections for '\~QUARTUS_CREATED_ADC2~ '.  Expected 8, found 7.
+# ** Warning: denshikairo_kadai.vo(273): (vopt-2718) [TFMPC] - Missing connection for port 'clk_dft'.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=5.
+# //  Questa Altera Starter FPGA Edition-64
+# //  Version 2025.2 win64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+
+# Loading work.denshikairo_kadai_vlg_vec_tst(fast)
+# Loading work.denshikairo_kadai(fast)
+# Loading work.hard_block(fast)
+# Loading fiftyfivenm_ver.fiftyfivenm_lcell_comb(fast)
+# Loading fiftyfivenm_ver.fiftyfivenm_io_obuf(fast)
+# Loading fiftyfivenm_ver.fiftyfivenm_io_ibuf(fast)
+# Loading fiftyfivenm_ver.fiftyfivenm_lcell_comb(fast__1)
+# Loading fiftyfivenm_ver.fiftyfivenm_lcell_comb(fast__2)
+# Loading fiftyfivenm_ver.fiftyfivenm_unvm(fast)
+# Loading fiftyfivenm_ver.fiftyfivenm_adcblock(fast)
+# Loading fiftyfivenm_ver.fiftyfivenm_adcblock(fast__1)
+
+# after#29
+
+# ** Note: $finish    : Waveform.vwf.vt(53)
+#    Time: 1 us  Iteration: 0  Instance: /denshikairo_kadai_vlg_vec_tst
+
+# End time: 10:22:54 on Dec 11,2026, Elapsed time: 0:00:14
+# Errors: 0, Warnings: 5
+
+Completed successfully. 
+
+**** Converting ModelSim VCD to vector waveform ****
+
+Reading C:/Users/takumi/Documents/Quatus/kadai/Waveform.vwf...
+
+Reading C:/Users/takumi/Documents/Quatus/kadai/simulation/qsim/denshikairo_kadai.msim.vcd...
+
+Processing channel transitions... 
+
+Writing the resulting VWF to C:/Users/takumi/Documents/Quatus/kadai/simulation/qsim/denshikairo_kadai_20261211102254.sim.vwf
+
+Finished VCD to VWF conversion.
+
+Completed successfully. 
+
+All completed.

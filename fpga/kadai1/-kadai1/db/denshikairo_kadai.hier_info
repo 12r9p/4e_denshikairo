@@ -1,0 +1,22 @@
+|denshikairo_kadai
+S <= inst.DB_MAX_OUTPUT_PORT_TYPE
+B => inst3.IN0
+B => inst2.IN0
+B => HALF_ADDER:inst1.B
+A => inst3.IN1
+A => inst2.IN1
+A => HALF_ADDER:inst1.A
+C <= inst4.DB_MAX_OUTPUT_PORT_TYPE
+V_S <= HALF_ADDER:inst1.V_S
+V_C <= HALF_ADDER:inst1.V_C
+
+
+|denshikairo_kadai|HALF_ADDER:inst1
+A => C.IN0
+A => D.IN0
+B => C.IN1
+B => D.IN1
+V_S <= V_S.DB_MAX_OUTPUT_PORT_TYPE
+V_C <= D.DB_MAX_OUTPUT_PORT_TYPE
+
+
