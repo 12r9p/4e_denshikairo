@@ -8,7 +8,7 @@ architecture TEST of TB_HALF_ADDER is
     signal A, B : std_logic := '0';
     signal V_S, V_C : std_logic;
 begin
-    dut: entity work.HALF_ADDER(BEHAVIORAL)
+    dut: entity work.HALF_ADDER_BEHAVIORAL(BEHAVIORAL)
         port map (A => A, B => B, V_S => V_S, V_C => V_C);
 
     stimulus: process

@@ -1,14 +1,14 @@
 library IEEE;
 use IEEE.std_logic_1164.all;
 
-entity HALF_ADDER is
+entity HALF_ADDER_BEHAVIORAL is
     port (
         A, B : in std_logic;
         V_S, V_C : out std_logic
     );
-end HALF_ADDER;
+end HALF_ADDER_BEHAVIORAL;
 
-architecture BEHAVIORAL of HALF_ADDER is
+architecture BEHAVIORAL of HALF_ADDER_BEHAVIORAL is
 begin
     process(A, B)
     begin
